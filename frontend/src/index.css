@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-canvas text-slate-100;
+    background-image: radial-gradient(circle at 15% 0%, rgba(79, 125, 255, 0.12), transparent 45%),
+      radial-gradient(circle at 85% 10%, rgba(176, 102, 255, 0.12), transparent 40%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-canvas-border bg-canvas-surface/80 backdrop-blur-sm shadow-xl shadow-black/20;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:border-brand-indigo/40 hover:shadow-glow;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-gradient px-4 py-2.5
+      text-sm font-semibold text-white shadow-lg shadow-brand-indigo/30 transition-transform duration-150
+      hover:scale-[1.02] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-canvas-border bg-canvas-raised
+      px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-brand-indigo/40 hover:bg-canvas-raised/70
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-canvas-border;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
